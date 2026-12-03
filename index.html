@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoE 2 Kampanjguide Plus</title>
+<style>
+/* VOICE: a field companion for an exile mid-run, terse and legible at a glance
+   IDEA: a worn leather journal page with gilded tabs
+   PICTURE: the zone map itself, large, beside numbered steps
+   COLOUR and TYPE: soot black, bronze gold, ember accents; Cinzel titles, system body
+   LAYOUT: sticky tabs, one zone per card, mini overlay for play */
+:root{--bg:#0e0c0a;--panel:#1a1612;--panel2:#231d17;--line:#3a2f24;--gold:#c8a165;--gold2:#e9c98f;--text:#e6ddd0;--muted:#a89a88;--ok:#6fae6a;
+--k-boss:#ff7a5c;--k-exit:#7fd67a;--k-wp:#6fb6ff;--k-cp:#5fd7d0;--k-quest:#c89bff;--k-loot:#f2c45a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{background:radial-gradient(1200px 500px at 50% -200px,#2a1f14 0%,transparent 70%),var(--bg);min-height:100vh}
+body.bigtext{font-size:19px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:.02em}
+a{color:var(--gold2)}
+button,select,input,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(14,12,10,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0 8px;flex-wrap:wrap}
+.top h1{font-size:19px;margin:0;color:var(--gold2);margin-right:auto}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.bar{width:130px;height:8px;background:#2b241c;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a3a,var(--gold2));width:0;transition:width .3s}
+.btn,nav button,select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px;font-size:14px;cursor:pointer;white-space:nowrap;min-height:38px}
+.btn:hover,nav button:hover{border-color:var(--gold)}
+.btn.on,nav button.on{background:linear-gradient(#3b2d1c,#2a2015);border-color:var(--gold);color:var(--gold2)}
+.btn.primary{background:linear-gradient(#a37d43,#7a5a2c);border-color:#c8a165;color:#1a1208;font-weight:700}
+.btn.danger{border-color:#7a3a2c;color:#ffb3a0}
+.btn:focus-visible,nav button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:8px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+nav button small{color:var(--muted);margin-left:6px}
+.search{background:#120f0c;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 12px;font-size:16px;width:170px;min-height:38px}
+main{padding:4px 0 90px}
+.intro,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.intro h2{margin:0 0 6px;color:var(--gold2)}
+.intro p{margin:6px 0;color:var(--muted)}
+.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tip h3{margin:0 0 8px;font-size:17px;color:var(--gold2)}
+.tip p{margin:6px 0}
+.acthead{display:flex;align-items:baseline;gap:12px;margin:4px 0 12px;flex-wrap:wrap}
+.acthead h2{margin:0;font-size:26px;color:var(--gold2)}
+.acthead span{color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 14px}
+.legend b{font-weight:600}
+.kw{font-weight:700;border-radius:4px;padding:0 3px}
+.k-boss{color:var(--k-boss);background:rgba(255,122,92,.12)}
+.k-exit{color:var(--k-exit);background:rgba(127,214,122,.12)}
+.k-wp{color:var(--k-wp);background:rgba(111,182,255,.12)}
+.k-cp{color:var(--k-cp);background:rgba(95,215,208,.12)}
+.k-quest{color:var(--k-quest);background:rgba(200,155,255,.12)}
+.k-loot{color:var(--k-loot);background:rgba(242,196,90,.12)}
+.rewards h3{margin:0 0 8px;font-size:18px;color:var(--gold2)}
+.rewards ul{list-style:none;margin:0;padding:0;display:grid;gap:4px 18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.rewards li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:5px 0}
+.rewards li input{width:20px;height:20px;accent-color:var(--k-loot);flex:none;margin-top:2px}
+.rewards li.got span{text-decoration:line-through;color:var(--muted)}
+.rewards li em{font-style:normal;color:var(--muted);font-size:13px}
+.zone{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.zone.done{opacity:.55}
+.zone.done .zh h3{text-decoration:line-through;text-decoration-color:var(--gold)}
+.zh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#120f0c;border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-family:Georgia,serif}
+.zh h3{margin:0;font-size:19px;flex:1}
+.check{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--muted);user-select:none}
+.check input{width:22px;height:22px;accent-color:var(--ok);cursor:pointer}
+.zb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.zb.noimg{grid-template-columns:1fr}
+.steps{padding:14px 18px}
+.steps ol{margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:8px 0 8px 36px;border-bottom:1px dashed #2e261e}
+.steps li:last-child{border-bottom:0}
+.steps li.n::before{content:attr(data-n);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:6px;background:#2d2318;color:var(--gold2);font-size:13px;font-weight:700;display:grid;place-items:center}
+.steps li.note{color:var(--muted)}
+.steps li.note::before{content:"•";position:absolute;left:9px;top:8px;color:var(--gold)}
+.steps li.extra{color:#d9c08f}
+.zrew{margin:0 18px 12px;padding:10px 12px;border:1px solid #4a3b22;background:#1d170f;border-radius:8px;font-size:14px}
+.zrew b{color:var(--k-loot)}
+.zrew label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer}
+.zrew input{accent-color:var(--k-loot);width:18px;height:18px}
+.links{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.links a{font-size:13px;text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:7px;background:#15110d}
+.notes{padding:0 18px 16px}
+.notes summary{cursor:pointer;color:var(--muted);font-size:14px;padding:4px 0}
+.notes summary b{color:var(--gold2)}
+.notes textarea{width:100%;min-height:70px;background:#120f0c;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;resize:vertical;margin-top:6px}
+.pics{padding:12px;display:grid;gap:10px;background:#0b0908;border-left:1px solid var(--line);align-content:start}
+.pics img{width:100%;height:auto;border-radius:8px;cursor:zoom-in;display:block;border:1px solid #2a2219}
+.hint{font-size:12px;color:var(--muted);text-align:center}
+.stepnav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(14,12,10,.97);border-top:1px solid var(--line);padding:10px 0}
+.stepnav .wrap{display:flex;gap:10px;align-items:center}
+.stepnav .where{flex:1;text-align:center;color:var(--muted);font-size:14px}
+.stepnav .btn{padding:12px 18px;font-size:15px;min-height:46px}
+.big .zh h3{font-size:24px}.big .steps li{font-size:1.06em}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.lb .x{position:absolute;top:12px;right:16px;font-size:30px;color:#fff;background:none;border:0;cursor:pointer}
+.confirm{display:none;gap:8px;align-items:center;background:#2a1a14;border:1px solid #7a3a2c;border-radius:8px;padding:6px 10px;font-size:14px}
+.confirm.on{display:flex}
+.foot{color:var(--muted);font-size:13px;margin-top:30px;text-align:center}
+.shortcuts{font-size:13px;color:var(--muted)}
+kbd{background:#2b241c;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px;color:var(--text)}
+.trk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;background:#15110d;font-size:14px}
+.trk .dot{width:10px;height:10px;border-radius:50%;background:#6b5d4c;flex:none}
+.trk.live .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.trk input{background:#120f0c;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 8px;font-size:14px;flex:1;min-width:220px}
+.lvl{font-weight:700;border-radius:6px;padding:1px 8px}
+.lvl.ok{background:rgba(111,174,106,.18);color:#9be096}.lvl.warn{background:rgba(242,196,90,.18);color:var(--k-loot)}.lvl.bad{background:rgba(255,122,92,.18);color:var(--k-boss)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:40;background:#2a1f12;border:1px solid var(--k-loot);color:var(--text);padding:10px 14px;border-radius:10px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.5);display:none;gap:10px;align-items:center}
+.toast.on{display:flex}.toast b{color:var(--k-loot)}
+body.mini .trk{margin:0 0 6px;padding:6px 8px;font-size:13px}body.mini .trk .cfg{display:none}
+/* mini overlay */
+body.mini header .row2,body.mini header nav,body.mini .prog,body.mini .search,body.mini .foot,body.mini .legend{display:none}
+body.mini .wrap{padding:0 8px}
+body.mini .top h1{font-size:15px}
+body.mini main{padding:8px 0 80px}
+body.mini .zb{grid-template-columns:1fr}
+body.mini .pics{border-left:0;border-top:1px solid var(--line);padding:8px}
+body.mini .zh{padding:8px 10px}body.mini .zh h3{font-size:17px}
+body.mini .steps{padding:8px 12px}body.mini .steps li{font-size:15px;padding:5px 0 5px 32px}
+body.mini .notes,body.mini .links{display:none}
+body.mini .stepnav .btn{padding:10px 12px;font-size:14px}
+@media(max-width:760px){.zb{grid-template-columns:1fr}.pics{border-left:0;border-top:1px solid var(--line)}.bar{width:80px}.top h1{font-size:16px}.search{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top">
+  <h1>PoE 2 Kampanjguide <span style="color:var(--gold)">Plus</span></h1>
+  <div class="prog"><span id="progtxt"></span><div class="bar"><i id="progbar"></i></div></div>
+  <input class="search" id="q" placeholder="Sök zon…" aria-label="Sök zon">
+  <button class="btn" id="mList">Lista</button><button class="btn" id="mStep">Steg-för-steg</button><button class="btn" id="mMini" title="Litet läge att ha bredvid spelet">Mini</button>
+ </div>
+ <div class="row2">
+  <label class="shortcuts" for="prof">Karaktär</label>
+  <select id="prof" aria-label="Välj karaktär"></select>
+  <button class="btn" id="addProf">+ Ny karaktär</button>
+  <button class="btn danger" id="resetBtn">Ny liga / nollställ</button>
+  <span class="confirm" id="confirm">Nollställa all progress, belöningar och anteckningar för den här karaktären? <button class="btn danger" id="resetYes">Ja, nollställ</button><button class="btn" id="resetNo">Avbryt</button></span>
+  <span style="margin-left:auto"></span>
+  <button class="btn" id="langBtn">Svenska</button>
+  <button class="btn" id="bigBtn">Stor text</button>
+  <span id="deskArea"></span>
+ </div>
+ <nav id="tabs"></nav>
+</div></header>
+<div class="wrap" style="padding-top:10px"><div class="trk" id="trk"><span class="dot"></span><span id="trkTxt">Auto-spårning laddar…</span><span id="trkLvl"></span><span class="cfg" id="trkCfg" style="display:none;flex:1;gap:8px;align-items:center;flex-wrap:wrap"></span></div></div>
+<main><div class="wrap" id="main"></div></main>
+<div class="toast" id="toast"><span id="toastTxt"></span><button class="btn" id="toastX">OK</button></div>
+<div class="stepnav" id="stepnav" hidden><div class="wrap">
+ <button class="btn" id="prev">← Förra</button>
+ <div class="where" id="where"></div>
+ <button class="btn primary" id="next">Klar → Nästa</button>
+</div></div>
+<div class="lb" id="lb"><button class="x" aria-label="Stäng">×</button><img alt=""></div>
+<div class="wrap foot">Allt innehåll från "All things POE2" – Campaign Speedrun 100% Completion (stevethehappywhale & PoE-communityn). Svensk översättning och belöningslista bygger på samma guide. Progress sparas i den här webbläsaren.</div>
+<script id="data" type="application/json">{"intro": ["Campaign Speedrun 100% Completion Act 1 - Act 4", "Hey friend! Here you'll learn how to go through each of the areas efficiently, in which order and without skipping any mandatory campaign content!", "This is a collation of useful information made by many players of the awesome PoE community! If you know of any better tips/ways how to solve an area - reach out! Likewise, if you have any questions, you can find me on Twitch or Discord every day!"], "introLinks": ["https://www.twitch.tv/stevethehappywhale", "https://discord.gg/SbkjjTDcyc"], "general": ["1. Spend little time stationary / in town", "Use a regex when shopping to eliminate as many useless items in the shop window as possible", "Practice sorting your inventory while moving through zones before you enter town.", "A good practice is to sort currency and items you want to keep on the left, and items you want to sell as well as quest items, on the right side of the inventory.", "2. Avoid killing white mobs", "Blue mob packs give more than 3x the experience so keep a look out for those while walking past the white mobs.", "3. Keep an eye out on your character level vs the zone level", "Just keep this in mind: You start with 3 levels and for every 16 levels of your character level you get 1 extra buffer/range.", "So in an area that has monster level 15 (You see this in the top right corner), you shouldn't be more than 3 levels below, otherwise you will suffer an xp penalty.", "4. Use an item filter", "Go to filterblade, create new -> click auto-adjust for build -> select campaign & class -> select/deselect any item types you want shown and hit apply. Select default filter colour and choose a theme you like the most and you are done - hit export, give it a name and select save & upload once.", "5. Useful Hotkeys/Settings"], "zones": [{"act": 1, "name": "1. Clearfell", "text": "1. In clockwise direction, cross 2 bridges and reveal Beira boss, Grellwood exit & Support Gem Stashbox.\n\n- 0.5.5 Trade layout\n\n(The layout, rotation changes depending on the league so trade, solo self found and hardcore will have different layouts)", "links": [], "imgs": ["img/00.jpg"]}, {"act": 1, "name": "2. Grellwood", "text": "1. Area follows the diamond POI shape layout\n2. Red Vale is located opposite of entrance against river flow. So to find it, find the river.", "links": [], "imgs": ["img/01.jpg"]}, {"act": 1, "name": "3. Red Vale", "text": "Layouts unchanged from 0.4, follow Angormus's moba guide here.", "links": ["https://mobalytics.gg/poe-2/profile/ff4a3533-4d1c-4879-969f-037dd591baf7/guides/3fb84165-3f58-4f83-b111-c07816824e0d"], "imgs": ["img/03.jpg"]}, {"act": 1, "name": "4. Grim Tangle", "text": "1.[Dialogue skip] Click on Una - Run to Check Point - Run back through tangle into the map\n2. Orient yourself according to the World Map and go in the direction the next area is on the World Map.", "links": [], "imgs": []}, {"act": 1, "name": "5. Cemetary", "text": "1. Unsolved RNG area.\n\n2. \"Paint\" the edges with your light radius and try to find the Mausoleum, the ring coffin and the Consort Tomb.\n\n3. Do Consort first, Mausoleum 2nd", "links": [], "imgs": ["img/02.jpg"]}, {"act": 1, "name": "6. Tomb o.t. Consort", "text": "1. Check both sides for the fallen knight support gem checkpoint then proceed towards the opposite end of the map to the boss.", "links": [], "imgs": ["img/04.jpg"]}, {"act": 1, "name": "7. Mausoleum o.t Praetor", "text": "1. Move towards middle to find the room on the pic then draw a cone from starting position and you'll 9/10 find the boss in that direction.", "links": [], "imgs": ["img/05.jpg"]}, {"act": 1, "name": "Lachlann Fight", "text": "1. Watch twitch clip for the secret juicy tech.", "links": ["https://www.twitch.tv/stevethehappywhale/clip/RoughCrowdedKangarooCharlieBitMe-2yUmgoZZI-bt2l5n?range=7d"], "imgs": []}, {"act": 1, "name": "8. Hunting Grounds", "text": "1. Rush middle for clues:\n2. Ritual will show ravens flying towards Freythorn\n3. Road will lead to Farmlands\n4. Footprints and dead corpse will lead to bossfight", "links": [], "imgs": ["img/06.jpg"]}, {"act": 1, "name": "9. Freythorn", "text": "1. Enter Farmlands and take Waypoint before entering Freythorn\n\n2. Area solves itself - find the first ritual and it will lead you to the others!", "links": [], "imgs": ["img/07.jpg"]}, {"act": 1, "name": "10. Farmlands", "text": "1. Run forward from entrance until Road Block\n2. Jump over roadblock or take the road around left\n3. Crossroad take the road leading towards the opposite end of entrance\n4. Full Angormus's guide with more layouts HERE.", "links": ["https://mobalytics.gg/poe-2/profile/bright-dagger-jyeskx/guides/50615d91-4fea-46e1-b429-5f5da31b3ee9"], "imgs": ["img/08.jpg"]}, {"act": 1, "name": "11. Ogham Village", "text": "1. Follow the stone path on minimap to Renly's Tools\n\n2. After that go straight to the Manor Ramparts World Map direction (in this case North West)", "links": [], "imgs": ["img/09.jpg"]}, {"act": 1, "name": "12. Manor Ramparts", "text": "1. Go in the Direction of World Map orientation and follow the U-Shape\n\n2. Near the end the way will open and you'll find the Hanging Man with the Support Gem", "links": [], "imgs": ["img/10.jpg"]}, {"act": 1, "name": "13. Manor Floor 1", "text": "1. Run through the middle\n\n2. Candlemass boss can spawn anywhere on the other side", "links": [], "imgs": ["img/11.jpg"]}, {"act": 1, "name": "13. Manor Floor 2", "text": "1. Head back in the opposite direction through the middle\n\n2. Exit can be up, middle or down on the other side!", "links": [], "imgs": ["img/12.jpg"]}, {"act": 1, "name": "13. Manor Floor 3", "text": "1. Head in the opposite direction again and listen for the shouting Geonor", "links": [], "imgs": ["img/13.jpg"]}, {"act": 2, "name": "1. Vastiry Outskirts", "text": "1. Find where you are coming from, orient yourself and head into opposite direction (i.e. if you are north, head south)\n2. 100% Boss location solve clue: A short line of dead bodies with spears pointing towards boss entrance\n3. T2 Support Gem camp is mandatory to find but unfortunately there is no tell where it will be on the map", "links": [], "imgs": ["img/14.jpg"]}, {"act": 2, "name": "2. Mawdun Quarry", "text": "1. 2-3 Open areas separated by bridges\n2. Follows a spiral / S shape\n3. Look for small bridges to cross over to the next section\n4. Hugging 1 wall is a solid tactic", "links": [], "imgs": ["img/15.jpg"]}, {"act": 2, "name": "3. Mawdun Mine", "text": "1. \"Diamond\" Shaped area.\n2. You always start at the bottom and work\nyour way up to the boss.", "links": [], "imgs": ["img/16.jpg"]}, {"act": 2, "name": "4. Traitor's Passage", "text": "1. There are 5 possible layouts, study Angormus's guide and you'll be golden! (These have been improved and made easier but the general shape of layouts is the same)\nhttps://tinyurl.com/traitorspassage\n2. Golden Rule for solving the first half of any layout: https://tinyurl.com/twitchcliptraitorspassage", "links": ["https://tinyurl.com/traitorspassage", "https://tinyurl.com/twitchcliptraitorspassage"], "imgs": ["img/17.jpg"]}, {"act": 2, "name": "5. Halani Gates", "text": "1. Follow bridges to the boss opposite direction of entrance\n2. Respawn at checkpoint before bridge #2 to teleport Asala to you and avoid bugging her out", "links": [], "imgs": ["img/18.jpg"]}, {"act": 2, "name": "6. Mast. Badlands", "text": "1. Hug a wall and head to the opposite side\n2. Follow fissure clues towards Lightless Passage\n3. Find and enter Bone Pits before entering LP (Get waypoint there first!)", "links": [], "imgs": ["img/19.jpg"]}, {"act": 2, "name": "7. Lightless Passage", "text": "1. This zone is always the same\n2. The exit will always be North West corner\n3. From inside take waypoint to bone pits (gotta click the layer up arrow in top right corner)", "links": [], "imgs": ["img/20.jpg"]}, {"act": 2, "name": "8. Bone Pits", "text": "1. Stay in the middle and get to the opposite side\n2. Once you reach the other end, the boss will be on the side of the entrance checkpoint\n3. Kill Hyena packs for the Quest Relic", "links": [], "imgs": ["img/21.jpg"]}, {"act": 2, "name": "9. Keth", "text": "1. First 70% is sandy, the rest is brick floor.\n2. Boss is in the sandy area.\n3. Pick a side and go towards exit on the opposite side.\n4. If you don't run into boss, tp back\n5. Kill Snake enemies for the Quest Relic", "links": [], "imgs": ["img/22.jpg"]}, {"act": 2, "name": "10. Lost City", "text": "1. The map is separated by a bridge found either up or down the middle\n2. Exit usually found diagonally from the bridge location", "links": [], "imgs": ["img/23.jpg"]}, {"act": 2, "name": "11. Buried Shrines", "text": "1. Map split into 2 areas.\n2. Corner of first area has Ele Rings\n3. Cross bridge and head diagonally away from entrance towards exit in 2nd area\n4. (Maybe outdated - league mechanic drops jewellers orb here)", "links": [], "imgs": ["img/24.jpg"]}, {"act": 2, "name": "12. Valley o.t. Titans", "text": "1. Self solving area - run any direction, take seal, use teleport (no backtracking, yay!), repeat until Titan Grotto is unlocked in the middle!\n2. One of the ways will contain the waypoint and the Charm buff choice (This is where you deliver the 2 Quest Relics)", "links": [], "imgs": ["img/25.jpg"]}, {"act": 2, "name": "13. Titan Grotto", "text": "1. Boss is parallel to the initial entrance direction.\n\n2. Identify which side of the layout you are on and head towards opposite direction.", "links": [], "imgs": ["img/26.jpg"]}, {"act": 2, "name": "14. Deshar", "text": "1. Fallen Dekhara (Quest) found near\none of the buildings in the 2nd area\n\n2. It will always be on the side facing zone entrance (where you come from)\n\n3. Exit is at the furthest most edge\nopposite of entrance", "links": [], "imgs": ["img/27.jpg"]}, {"act": 2, "name": "15. Path of Mourning", "text": "1. Exit is furthest opposite angle\n\n2. Do not go for more than 3 tiles in a row in one direction\n\n3. Switch directions towards the opposite side", "links": [], "imgs": ["img/28.jpg"]}, {"act": 2, "name": "16. Spires of Deshar", "text": "1. Go opposite of entrance, find boss Checkpoint and tp to Sisters (Quest)\n\n2. If you find Sisters on the way, don't click it yet\n\n3. Quest (Sisters) area with Lightning Resistance will always have no entry points on 2 out of 4 sides, making the Tile easier to find", "links": [], "imgs": ["img/29.jpg"]}, {"act": 2, "name": "17. Dreadnought", "text": "1. Linear layout towards boss\n2. No special info needed or tips found", "links": [], "imgs": ["img/30.jpg"]}, {"act": 3, "name": "1. Sandswept Marsh", "text": "1. Head towards Ziggurat & Azak Campfire\nopposite of the entrance\n2. Foul Ritual is in the middle of the map\nEntrance distinguishable via long\ntunnel / entry roads\n- Azak Campfire drops Lesser Jewellers Orb\n- Foul Ritual drops Skill Gem lvl 9", "links": [], "imgs": ["img/31.jpg"]}, {"act": 3, "name": "2. Jungle Ruins", "text": "1. Orient yourself according to World map (Head top left if Infested Barrens is top left on WM)\n2. Venom Crypts also oriented according to World Map so if it's bottom left, you won't find it in the north part of the map\n3. Boss is found on the way to opposite side of the map, usually 2nd half of the map, around the middle\nExtras: Camp POI: Grey chest has rare gloves", "links": [], "imgs": ["img/32.jpg"]}, {"act": 3, "name": "3. Venom Crypts", "text": "1. Good luck have fun don't go insane Exile while trying to locate the body (quest item)", "links": [], "imgs": ["img/33.jpg", "img/43.jpg"]}, {"act": 3, "name": "4. Infested Barrens", "text": "1. Exit opposite of Entrance to the zone\n2. Azak Bog area has been moved inside Matlan Waterways\n3. If you find the Camp, talking to the NPC will reveal the Exit on the map!", "links": [], "imgs": ["img/34.jpg"]}, {"act": 3, "name": "5. Chimeral Wetlands", "text": "1. Boss & Exit oriented according to World Map\n2. Grab Trial of Chaos waypoint before Machinarium\n\nExtras: 1. Camp POI: Rare Helmet\n2. Unique rare monster drops an Amulet", "links": [], "imgs": ["img/35.jpg"]}, {"act": 3, "name": "6. Jiquani's Machinarium", "text": "1. Turn left or right upon entry to find the 1st Soulcore\n\n2. Run through the middle to the end\n\n3. You need 2 more Soulcores for boss & exit", "links": [], "imgs": ["img/36.jpg"]}, {"act": 3, "name": "7. Jiquani's Sanctum", "text": "1. Run down one side to the checkpoint and reveal the area around the generator a little\n2. Esc -> Respawn at Checkpoint (Repeat until you spawn the soulcore near you)\n3. Teleport to Start and repeat on other side!\n4. Once you input the 2nd Soulcore RESPAWN at Checkpoint THEN teleport to start & fight boss (This will fill the red lines to boss immediately)", "links": [], "imgs": ["img/37.jpg"]}, {"act": 3, "name": "8. Matlan Waterways", "text": "1. Long, linear area that you have to follow until the end by stepping on red square platforms\n\n2. Azak Bog has been moved here now and its at the halfway point.", "links": [], "imgs": ["img/38.jpg"]}, {"act": 3, "name": "9. Azak bog", "text": "1. Boss mostly facing outwards opposite of entrance\n\nNote: In one layout the boss arena is facing inwards into the map\n\n2. Pick a side closer to edge and hug wall until boss (If you enter North East like in the pic, go North West towards other map end)", "links": [], "imgs": ["img/39.jpg"]}, {"act": 3, "name": "10. Drowned City", "text": "1. Area simplified in 0.5\n2. Always go up from Waypoint and find the Bridge\n3. Continue until the end of map and go up\n4. Enter Molten Vault, take WP\n5. Continue to Exit, take WP in Apex of Filth and tp to Molten Vault WP", "links": [], "imgs": ["img/40.jpg", "img/44.jpg"]}, {"act": 3, "name": "11. Molten Vault", "text": "1. Always take the first door top and work your way to the north corner of the map by going through doors in the top part of the map\n\n2. Ignore \"Frost Core\" - it just leads to a chest with some loot. Waste of time\n\n3. Tp to Ziggurat then tp to Apex of Filth WP!", "links": [], "imgs": ["img/41.jpg"]}, {"act": 3, "name": "12. Apex of Filth", "text": "1. Find starting area exit bridge then move passt the \"Rejoice\" statue to\nthe \"Hourglass\" chokepoint\n2. If you don't find the boss in the corner\nyou chose, backtrack a little and go towards\nthe other corner on that side of the map.\nThere will be one bridge that separates the area you need to cross.\n3. Don't Portal back! TP to entrance, take waypoint to Drowned City instead!", "links": [], "imgs": ["img/42.jpg"]}, {"act": 3, "name": "13. Temple of Kopec", "text": "1. Pick a corner - if you fail to find the stairs\nEsc -> Reset at Checkpoint -> Repeat\n\n2. I usually go through the midle to the opposite side first\n\n3. No need for pics here, the area is straightforward!", "links": [], "imgs": []}, {"act": 3, "name": "14. Utzaal", "text": "1. Area simplified in 0.5 and follows the exact same principle as Drowned City\n\n2. Go up, follow road, cross bridge, get to bottom side and go up towards boss!\n\nOptional: Inscribed Ultimatum statue in bottom right of the map for the 2nd Ascendency", "links": [], "imgs": ["img/45.jpg"]}, {"act": 3, "name": "15. Aggorat", "text": "Same principle as Apex of Filth\n1. Find starting area exit then move to\nthe \"Hourglass\" chokepoint over the river\n2. Get behind the checkpoint area and look for\na \"Comb\" shaped path, filled with sacrificial tables\nthat is the tell for the sacrificial table direction\n3. Follow through the \"Comb\" to sacrificial heart table\n4. Map exit: Move past the sacrificial table towards the opposite side of the map, the exit is in the middle", "links": [], "imgs": ["img/46.jpg"]}, {"act": 3, "name": "16. Black Chambers", "text": "1. Straightforward map with the boss always\non the opposite side.\n\n2. Roads go LEFT and RIGHT, through checkpoints halfwaythrough the map so pick your color and GO\n\n3. AFTER the checkpoint you go mid towards boss arena", "links": [], "imgs": ["img/47.jpg"]}, {"act": 4, "name": "1. Kedge Bay", "text": "1. Straightforward, linear layout all the way to Journey's End\n\n2. Ignore Treasure Map pieces (waste of time quest)\n\nAbandoned Ship contains a rare chest that may drop a Lesser Jeweller's Orb", "links": [], "imgs": ["img/49.jpg"]}, {"act": 4, "name": "2. Journey's End", "text": "1. Follow the Checkpoint wall side from the entrance\n2. The map will eventually end in the direction / side where the Checkpoint is, not the Waypoint\n3. You can't really even hug the Checkpoint wall allways so stay on that side but more in the middle\n4. Get +2 Weapon Set Passive Skill Points at Tujen in Kingsmarch after", "links": [], "imgs": ["img/50.jpg"]}, {"act": 4, "name": "3. Isle of Kin", "text": "1. Exit found opposite side of entrance\n2. Stay on the upper middle side (Checkpoint side) and go through the middle diagonally towards other side\nOptional: Voltaxic Spire buff (Mov Speed, Ele Res, 30% Gain Lightning Dmg)\n3. Boss drops a Blank Rune\n4. Blind Beast drops T4 Support Gem", "links": [], "imgs": ["img/51.jpg"]}, {"act": 4, "name": "4. Volcanic Warrens", "text": "1. If horizontal entrance - Assume its #1\nand if you can't go left and up,\nit will be #2 so get the ring or continue following lava to Boss\n2. If vertical - Assume its #2 and go up. If you can't, it will be #1 and the boss will be down towards entrance in a spiral - follow lava!\n\nOptional: Ring - Whichever monster you kill first, that color ring you will get! (Fire/Lightning)", "links": [], "imgs": ["img/52.jpg"]}, {"act": 4, "name": "5. Whakapanu Island", "text": "1. Start by hugging wall opposite side of Checkpoint\n2. If you find the crab claw clue, it will point towards the Boss\n3. Boss & Exit will always be on the opposite side of entrance\nExtra: Crab Unique Rare drops T4 Support Gem\n\nNote: Deliver The Fin to the NPC at NGAKANU Island after this zone", "links": [], "imgs": ["img/53.jpg"]}, {"act": 4, "name": "6. Singing Caverns", "text": "1. If checkpoint horizontal - boss can spawn inwards\n2. Otherwise it will be in one of the opposite corners\nExtra: Beckoning Clam gives a Humming Pearl\nthat turns into an Rare Amulet in town\n\nBoss entrance: narrow and long\nBeckoning Clam: short and wide", "links": [], "imgs": ["img/54.jpg"]}, {"act": 4, "name": "7. Abandoned Prison", "text": "It has 2 layouts:\n1. We look for the gate orientation\n2. Always hug the ship side wall\n1# EARLY Parallel (to ship) Prison gate\n= S exit.\nHug S inside wall to the exit\n#2. EARLY Perpendicular to ship Prison gate\nExit is N (go deep)\nChapel: Needs key that a wraith/mage looking mob type drops\n- Angormus's Guide", "links": ["https://docs.google.com/document/d/1CNtBGap-1ujlNNI4kS0RFiSvhNpv45nok2X5Zb0dXQ4/edit?tab=t.0"], "imgs": ["img/55.jpg", "img/58.jpg", "img/61.jpg"]}, {"act": 4, "name": "8. Solitary Confinem.", "text": "1. Hug the wall that the waves are crashing\ninto all the way to the boss\n\n2. Having mobility skills like Pounce are amazing for this area as you can jump through gates marked with green arrows", "links": [], "imgs": ["img/56.jpg", "img/59.jpg", "img/62.jpg"]}, {"act": 4, "name": "9. Shrike Island", "text": "1. The layout is a spiral\n2. You can see which direction it goes\nquite early\n3. Follow the direction on forks, don't deviate from it!", "links": [], "imgs": ["img/57.jpg", "img/60.jpg", "img/63.jpg"]}]}</script>
+<script id="sv" type="application/json">{"intro": ["Campaign Speedrun 100% – Akt 1 till Akt 4", "Hej vän! Här lär du dig att ta dig igenom varje område effektivt, i rätt ordning och utan att hoppa över något obligatoriskt kampanjinnehåll!", "Det här är en samling användbar info från många spelare i det fantastiska PoE-communityt! Om du vet bättre tips/sätt att lösa ett område – hör av dig! Har du frågor kan du hitta mig på Twitch eller Discord varje dag!"], "general": ["1. Stå still / var i stan så lite som möjligt", "Använd en regex när du handlar för att filtrera bort så många onödiga föremål i butiksfönstret som möjligt", "Öva på att sortera inventoryt medan du rör dig genom zonerna, innan du går in i stan.", "En bra vana är att lägga currency och saker du vill behålla till vänster, och saker du ska sälja samt quest-föremål till höger i inventoryt.", "2. Undvik att döda vita monster", "Blå monsterflockar ger mer än 3x så mycket XP, så håll utkik efter dem medan du springer förbi de vita.", "3. Håll koll på din karaktärsnivå jämfört med zonens nivå", "Kom ihåg: du börjar med 3 nivåers marginal och för var 16:e karaktärsnivå får du 1 nivå extra marginal.", "Så i ett område med monster level 15 (syns uppe i högra hörnet) ska du inte vara mer än 3 nivåer under, annars får du XP-straff.", "4. Använd ett item filter", "Gå till filterblade, skapa nytt -> klicka auto-adjust for build -> välj campaign & class -> välj/avmarkera de föremålstyper du vill se och tryck apply. Välj default filter colour och det tema du gillar mest, sen är du klar – tryck export, ge det ett namn och välj save & upload once.", "5. Användbara kortkommandon/inställningar"], "zones": ["1. Gå medsols, korsa 2 broar och hitta bossen Beira, utgången till Grellwood & Support Gem-lådan.\n\n- 0.5.5 Trade-layout\n\n(Layouten och rotationen ändras beroende på liga, så trade, solo self found och hardcore har olika layouter)", "1. Området följer den diamantformade POI-layouten\n2. Red Vale ligger mittemot ingången, mot flodens strömriktning. Så för att hitta den – hitta floden.", "Layouterna är oförändrade sedan 0.4, följ Angormus moba-guide här.", "1.[Hoppa över dialog] Klicka på Una - Spring till Checkpoint - Spring tillbaka genom snårskogen in på kartan\n2. Orientera dig efter World Map och gå åt det håll som nästa område ligger på World Map.", "1. Olöst RNG-område.\n\n2. \"Måla\" kanterna med ditt ljus-radie och försök hitta Mausoleum, ringkistan och Consort Tomb.\n\n3. Gör Consort först, Mausoleum sen", "1. Kolla båda sidorna efter fallen knight-checkpointen med support gem, gå sedan mot andra änden av kartan till bossen.", "1. Gå mot mitten för att hitta rummet på bilden, dra sedan en kon från startpositionen så hittar du bossen åt det hållet 9 gånger av 10.", "1. Kolla Twitch-klippet för det hemliga saftiga tricket.", "1. Rusa till mitten efter ledtrådar:\n2. Ritualen visar korpar som flyger mot Freythorn\n3. Vägen leder till Farmlands\n4. Fotspår och ett dött lik leder till bossfighten", "1. Gå in i Farmlands och ta Waypoint innan du går in i Freythorn\n\n2. Området löser sig självt – hitta första ritualen så leder den dig till de andra!", "1. Spring rakt fram från ingången tills du når vägspärren\n2. Hoppa över vägspärren eller ta vägen runt till vänster\n3. Vid korsningen tar du vägen som leder mot motsatt sida från ingången\n4. Angormus fullständiga guide med fler layouter HÄR.", "1. Följ stenstigen på minimapen till Renly's Tools\n\n2. Gå sedan direkt åt det håll Manor Ramparts ligger på World Map (i det här fallet nordväst)", "1. Gå åt det håll World Map visar och följ U-formen\n\n2. Nära slutet öppnar sig vägen och du hittar Hanging Man med Support Gem", "1. Spring genom mitten\n\n2. Bossen Candlemass kan spawna var som helst på andra sidan", "1. Gå tillbaka åt motsatt håll genom mitten\n\n2. Utgången kan vara uppe, i mitten eller nere på andra sidan!", "1. Gå åt motsatt håll igen och lyssna efter Geonor som skriker", "1. Kolla var du kommer ifrån, orientera dig och gå åt motsatt håll (t.ex. om du är i norr, gå söderut)\n2. 100 % säker ledtråd till bossen: En kort rad döda kroppar med spjut som pekar mot bossens ingång\n3. T2 Support Gem-lägret måste hittas, men tyvärr finns ingen ledtråd om var det ligger på kartan", "1. 2–3 öppna områden åtskilda av broar\n2. Följer en spiral- / S-form\n3. Leta efter små broar för att ta dig över till nästa del\n4. Att följa 1 vägg är en stabil taktik", "1. \"Diamant\"-format område.\n2. Du börjar alltid längst ner och jobbar\ndig uppåt till bossen.", "1. Det finns 5 möjliga layouter, plugga Angormus guide så är du grym! (De har förbättrats och blivit enklare men layouternas grundform är densamma)\nhttps://tinyurl.com/traitorspassage\n2. Gyllene regeln för att lösa första halvan av alla layouter: https://tinyurl.com/twitchcliptraitorspassage", "1. Följ broarna till bossen, åt motsatt håll från ingången\n2. Respawna vid checkpointen före bro #2 för att teleportera Asala till dig och undvika att hon buggar", "1. Följ en vägg och gå mot motsatt sida\n2. Följ sprickorna i marken mot Lightless Passage\n3. Hitta och gå in i Bone Pits innan du går in i LP (ta waypointen där först!)", "1. Den här zonen är alltid likadan\n2. Utgången är alltid i nordvästra hörnet\n3. Inifrån tar du waypoint till Bone Pits (du måste klicka på lager-upp-pilen i övre högra hörnet)", "1. Håll dig i mitten och ta dig till motsatt sida\n2. När du når andra änden är bossen på samma sida som ingångens checkpoint\n3. Döda Hyena-flockar för Quest Relic", "1. Första 70 % är sand, resten är tegelgolv.\n2. Bossen är i sandområdet.\n3. Välj en sida och gå mot utgången på motsatt sida.\n4. Om du inte stöter på bossen, tp tillbaka\n5. Döda Snake-fiender för Quest Relic", "1. Kartan delas av en bro som finns antingen uppåt eller nedåt i mitten\n2. Utgången ligger oftast diagonalt från brons plats", "1. Kartan är delad i 2 områden.\n2. Hörnet av första området har Ele Rings\n3. Korsa bron och gå diagonalt bort från ingången mot utgången i andra området\n4. (Kanske inaktuellt – ligamekaniken droppar jewellers orb här)", "1. Självlösande område – spring åt valfritt håll, ta sigillet, använd teleport (ingen backtracking, yay!), upprepa tills Titan Grotto låses upp i mitten!\n2. En av vägarna har waypointen och valet av Charm-buff (det är här du lämnar de 2 Quest Relics)", "1. Bossen ligger parallellt med ingångens ursprungliga riktning.\n\n2. Lista ut vilken sida av layouten du är på och gå åt motsatt håll.", "1. Fallen Dekhara (Quest) finns nära\nen av byggnaderna i andra området\n\n2. Den är alltid på sidan som vetter mot zonens ingång (där du kommer ifrån)\n\n3. Utgången är vid den yttersta kanten\nmittemot ingången", "1. Utgången ligger i den mest motsatta vinkeln\n\n2. Gå inte mer än 3 rutor i rad åt samma håll\n\n3. Byt riktning mot motsatt sida", "1. Gå mittemot ingången, hitta bossens Checkpoint och tp till Sisters (Quest)\n\n2. Om du hittar Sisters på vägen, klicka inte på den än\n\n3. Quest-området (Sisters) med Lightning Resistance har alltid inga ingångar på 2 av 4 sidor, vilket gör rutan lättare att hitta", "1. Linjär layout fram till bossen\n2. Ingen särskild info behövs eller tips hittade", "1. Gå mot Ziggurat & Azak Campfire\nmittemot ingången\n2. Foul Ritual är i mitten av kartan\nIngången känns igen på en lång\ntunnel / infartsvägar\n- Azak Campfire droppar Lesser Jewellers Orb\n- Foul Ritual droppar Skill Gem lvl 9", "1. Orientera dig efter World Map (gå uppåt vänster om Infested Barrens är uppe till vänster på WM)\n2. Venom Crypts är också orienterad efter World Map, så om den är nere till vänster hittar du den inte i norra delen av kartan\n3. Bossen finns på vägen mot motsatt sida av kartan, oftast andra halvan, runt mitten\nExtras: Camp POI: Grå kista har rare gloves", "1. Lycka till, ha kul och bli inte galen, Exile, medan du letar efter kroppen (quest-föremål)", "1. Utgången mittemot zonens ingång\n2. Azak Bog-området har flyttats in i Matlan Waterways\n3. Om du hittar lägret avslöjar NPC:n utgången på kartan när du pratar med den!", "1. Boss & utgång är orienterade efter World Map\n2. Ta Trial of Chaos-waypointen före Machinarium\n\nExtras: 1. Camp POI: Rare Helmet\n2. Unik rare-monster droppar en Amulet", "1. Sväng vänster eller höger när du kommit in för att hitta första Soulcore\n\n2. Spring genom mitten till slutet\n\n3. Du behöver 2 Soulcores till för boss & utgång", "1. Spring ner längs ena sidan till checkpointen och avslöja området runt generatorn lite\n2. Esc -> Respawn at Checkpoint (upprepa tills soulcoren spawnar nära dig)\n3. Teleportera till start och gör samma på andra sidan!\n4. När du satt i andra Soulcoren: RESPAWNA vid Checkpoint, SEN teleportera till start & slåss mot bossen (då fylls de röda linjerna till bossen direkt)", "1. Långt, linjärt område som du följer till slutet genom att kliva på röda fyrkantiga plattformar\n\n2. Azak Bog har flyttats hit och ligger halvvägs.", "1. Bossen vetter oftast utåt, mittemot ingången\n\nNote: I en layout vetter bossarenan inåt mot kartan\n\n2. Välj en sida närmare kanten och följ väggen till bossen (om du kommer in i nordost som på bilden, gå nordväst mot andra änden av kartan)", "1. Området förenklat i 0.5\n2. Gå alltid uppåt från Waypoint och hitta bron\n3. Fortsätt till slutet av kartan och gå upp\n4. Gå in i Molten Vault, ta WP\n5. Fortsätt till utgången, ta WP i Apex of Filth och tp till Molten Vault WP", "1. Ta alltid första dörren upptill och jobba dig mot kartans norra hörn genom dörrarna i övre delen av kartan\n\n2. Strunta i \"Frost Core\" – den leder bara till en kista med lite loot. Slöseri med tid\n\n3. Tp till Ziggurat, sen tp till Apex of Filth WP!", "1. Hitta startområdets utgångsbro och gå förbi \"Rejoice\"-statyn till\n\"Hourglass\"-flaskhalsen\n2. Om du inte hittar bossen i hörnet\ndu valde, backa lite och gå mot\ndet andra hörnet på den sidan av kartan.\nDet finns en bro som skiljer området du måste korsa.\n3. Gå inte tillbaka via portal! TP till ingången och ta waypoint till Drowned City istället!", "1. Välj ett hörn – om du inte hittar trappan:\nEsc -> Reset at Checkpoint -> Upprepa\n\n2. Jag brukar gå genom mitten till motsatt sida först\n\n3. Inga bilder behövs här, området är enkelt!", "1. Området förenklat i 0.5 och följer exakt samma princip som Drowned City\n\n2. Gå upp, följ vägen, korsa bron, ta dig till nedre sidan och gå upp mot bossen!\n\nOptional: Inscribed Ultimatum-statyn nere till höger på kartan för andra Ascendancy", "Samma princip som Apex of Filth\n1. Hitta startområdets utgång och gå till\n\"Hourglass\"-flaskhalsen över floden\n2. Ta dig bakom checkpoint-området och leta efter\nen \"kam\"-formad stig full av offerbord,\ndet är ledtråden till offerbordets riktning\n3. Följ \"kammen\" till offerbordet med hjärtat\n4. Kartans utgång: Gå förbi offerbordet mot motsatt sida av kartan, utgången är i mitten", "1. Enkel karta där bossen alltid\när på motsatt sida.\n\n2. Vägarna går VÄNSTER och HÖGER, genom checkpoints halvvägs genom kartan, så välj din färg och KÖR\n\n3. EFTER checkpointen går du mitten mot bossarenan", "1. Enkel, linjär layout hela vägen till Journey's End\n\n2. Strunta i Treasure Map-bitarna (slöseri med tid)\n\nAbandoned Ship har en rare-kista som kan droppa en Lesser Jeweller's Orb", "1. Följ Checkpoint-väggens sida från ingången\n2. Kartan slutar till sist åt det håll / den sida där Checkpointen är, inte Waypointen\n3. Du kan inte alltid följa Checkpoint-väggen, så håll dig på den sidan men mer mot mitten\n4. Hämta +2 Weapon Set Passive Skill Points hos Tujen i Kingsmarch efteråt", "1. Utgången ligger mittemot ingången\n2. Håll dig på övre mittsidan (Checkpoint-sidan) och gå diagonalt genom mitten mot andra sidan\nOptional: Voltaxic Spire-buff (Mov Speed, Ele Res, 30% Gain Lightning Dmg)\n3. Bossen droppar en Blank Rune\n4. Blind Beast droppar T4 Support Gem", "1. Om ingången är horisontell – anta att det är #1\noch om du inte kan gå vänster och upp\när det #2, så ta ringen eller fortsätt följa lavan till bossen\n2. Om vertikal – anta att det är #2 och gå upp. Om du inte kan är det #1 och bossen är nedåt mot ingången i en spiral – följ lavan!\n\nOptional: Ring – det monster du dödar först avgör vilken färg på ringen du får! (Fire/Lightning)", "1. Börja med att följa väggen på motsatt sida från Checkpointen\n2. Om du hittar krabbklo-ledtråden pekar den mot bossen\n3. Boss & utgång är alltid på motsatt sida från ingången\nExtra: Krabb-Unique Rare droppar T4 Support Gem\n\nNote: Lämna The Fin till NPC:n på NGAKANU Island efter den här zonen", "1. Om checkpointen är horisontell – bossen kan spawna inåt\n2. Annars är den i ett av de motsatta hörnen\nExtra: Beckoning Clam ger en Humming Pearl\nsom blir en Rare Amulet i stan\n\nBossens ingång: smal och lång\nBeckoning Clam: kort och bred", "Den har 2 layouter:\n1. Vi kollar grindens riktning\n2. Följ alltid väggen på skeppssidan\n1# TIDIG Parallell (med skeppet) fängelsegrind\n= S utgång.\nFölj S innervägg till utgången\n#2. TIDIG Vinkelrät mot skeppet fängelsegrind\nUtgången är N (gå djupt)\nChapel: Kräver en nyckel som en wraith/mage-liknande monstertyp droppar\n- Angormus's Guide", "1. Följ väggen som vågorna slår in i\nhela vägen till bossen\n\n2. Rörlighetsskills som Pounce är grymma här eftersom du kan hoppa genom grindar markerade med gröna pilar", "1. Layouten är en spiral\n2. Du ser ganska tidigt\nåt vilket håll den går\n3. Följ riktningen vid vägskäl, avvik inte från den!"]}</script>
+<script id="rw" type="application/json">[{"z": 0, "en": "Support Gem Stashbox", "sv": "Support Gem-lådan"}, {"z": 5, "en": "Fallen knight support gem checkpoint", "sv": "Fallen knight – support gem"}, {"z": 12, "en": "Hanging Man with the Support Gem", "sv": "Hanging Man – Support Gem"}, {"z": 16, "en": "T2 Support Gem camp (mandatory)", "sv": "T2 Support Gem-lägret (obligatoriskt)"}, {"z": 23, "en": "Quest Relic (Hyena packs)", "sv": "Quest Relic (Hyena-flockar)"}, {"z": 24, "en": "Quest Relic (Snake enemies)", "sv": "Quest Relic (Snake-fiender)"}, {"z": 26, "en": "Ele Rings (corner of first area)", "sv": "Ele Rings (hörnet i första området)"}, {"z": 27, "en": "Deliver 2 Quest Relics – Charm buff choice", "sv": "Lämna 2 Quest Relics – välj Charm-buff"}, {"z": 29, "en": "Fallen Dekhara (Quest)", "sv": "Fallen Dekhara (Quest)"}, {"z": 31, "en": "Sisters (Quest)", "sv": "Sisters (Quest)"}, {"z": 33, "en": "Azak Campfire – Lesser Jewellers Orb", "sv": "Azak Campfire – Lesser Jewellers Orb"}, {"z": 33, "en": "Foul Ritual – Skill Gem lvl 9", "sv": "Foul Ritual – Skill Gem lvl 9"}, {"z": 34, "en": "Camp POI: Grey chest – rare gloves", "sv": "Camp POI: grå kista – rare gloves"}, {"z": 35, "en": "The body (quest item)", "sv": "Kroppen (quest-föremål)"}, {"z": 37, "en": "Trial of Chaos waypoint", "sv": "Trial of Chaos-waypoint"}, {"z": 37, "en": "Camp POI: Rare Helmet", "sv": "Camp POI: Rare Helmet"}, {"z": 37, "en": "Unique rare monster – Amulet", "sv": "Unik rare-monster – Amulet"}, {"z": 38, "en": "Soulcores (3 total)", "sv": "Soulcores (3 totalt)"}, {"z": 46, "en": "Optional: Inscribed Ultimatum statue (2nd Ascendancy)", "sv": "Valfritt: Inscribed Ultimatum-statyn (andra Ascendancy)"}, {"z": 47, "en": "Sacrificial heart table", "sv": "Offerbordet med hjärtat"}, {"z": 49, "en": "Abandoned Ship – rare chest (Lesser Jeweller's Orb)", "sv": "Abandoned Ship – rare-kista (Lesser Jeweller's Orb)"}, {"z": 50, "en": "+2 Weapon Set Passive Skill Points at Tujen", "sv": "+2 Weapon Set Passive Skill Points hos Tujen"}, {"z": 51, "en": "Optional: Voltaxic Spire buff", "sv": "Valfritt: Voltaxic Spire-buff"}, {"z": 51, "en": "Boss – Blank Rune", "sv": "Bossen – Blank Rune"}, {"z": 51, "en": "Blind Beast – T4 Support Gem", "sv": "Blind Beast – T4 Support Gem"}, {"z": 52, "en": "Optional: Ring (Fire/Lightning)", "sv": "Valfritt: Ring (Fire/Lightning)"}, {"z": 53, "en": "Crab Unique Rare – T4 Support Gem", "sv": "Krabb-Unique Rare – T4 Support Gem"}, {"z": 53, "en": "Deliver The Fin at NGAKANU Island", "sv": "Lämna The Fin på NGAKANU Island"}, {"z": 54, "en": "Beckoning Clam – Humming Pearl (Rare Amulet)", "sv": "Beckoning Clam – Humming Pearl (Rare Amulet)"}, {"z": 55, "en": "Chapel key (wraith/mage mob)", "sv": "Chapel-nyckel (wraith/mage-monster)"}]</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const SV=JSON.parse(document.getElementById('sv').textContent);
+const RW=JSON.parse(document.getElementById('rw').textContent).map((r,i)=>({...r,id:i}));
+const Z=D.zones.map((z,i)=>({...z,id:i}));
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let store=LS.get('poe2plus-v1',null);
+if(!store){store={cur:'p1',profiles:{p1:{name:'Min karaktär',done:{},rw:{},notes:{}}},ui:{tab:'tips',mode:'list',step:0,lang:'en',big:false,mini:false}}}
+const P=()=>store.profiles[store.cur];
+const ui=store.ui;
+const save=()=>LS.set('poe2plus-v1',store);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const linkify=s=>s.replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const KW=[
+ ['k-boss',/\b(boss(?:fight|en)?|bossarenan?|Beira|Candlemass|Geonor|Lachlann)\b/gi],
+ ['k-exit',/\b(exit|utgång(?:en|sbro)?|utgångar)\b/gi],
+ ['k-wp',/\b(waypoint(?:en|s)?|WP)\b/g],
+ ['k-cp',/\b(check ?points?|checkpointen)\b/gi],
+ ['k-quest',/\b(quest(?:-föremål|-området)?|Quest Relics?)\b/gi],
+ ['k-loot',/(Support Gem(?:-lådan|-lägret| Stashbox)?|Skill Gem lvl 9|Lesser Jewell?er'?s Orb|jewellers orb|Blank Rune|Ele Rings|Soulcores?|Rare (?:Amulet|Helmet)|rare gloves|Humming Pearl|Charm(?:-buff)? buff|Charm-buff|\+2 Weapon Set Passive Skill Points)/gi]
+];
+function highlight(html){
+  return html.split(/(<a [^>]*>.*?<\/a>|<[^>]+>)/).map(part=>{
+    if(part.startsWith('<'))return part;
+    let out=part;
+    // placeholder approach so later rules don't touch earlier spans
+    const keep=[];
+    for(const [cls,re] of KW){out=out.replace(re,m=>{keep.push(`<span class="kw ${cls}">${m}</span>`);return `\u0000${keep.length-1}\u0000`})}
+    return out.replace(/\u0000(\d+)\u0000/g,(m,i)=>keep[+i]);
+  }).join('');
+}
+const fmt=s=>highlight(linkify(esc(s)));
+const txt=z=>ui.lang==='sv'?SV.zones[z.id]:z.text;
+function splitName(n){const m=n.match(/^(\d+)\.\s*(.*)$/);return m?{n:m[1],t:m[2]}:{n:'★',t:n}}
+function steps(text){
+  const lines=text.split(/\n/).map(l=>l.trim()).filter(Boolean);const items=[];
+  for(const l of lines){
+    const m=l.match(/^(\d+)\.\s*(.*)$/);
+    if(m)items.push({n:m[1],t:m[2],k:'n'});
+    else if(/^(-|Extra|Extras|Optional|Note|Boss entrance|Bossens ingång|Beckoning Clam|Chapel)/i.test(l))items.push({t:l.replace(/^-\s*/,''),k:'note extra'});
+    else if(items.length&&/^[a-zåäö(]/.test(l))items[items.length-1].t+=' '+l;
+    else items.push({t:l,k:'note'});
+  }
+  return '<ol>'+items.map(it=>`<li class="${it.k}" ${it.n?`data-n="${it.n}"`:''}>${fmt(it.t)}</li>`).join('')+'</ol>';
+}
+function linkLabel(u){if(u.includes('mobalytics'))return'Angormus guide (Mobalytics) ↗';if(u.includes('twitch.tv')&&u.includes('clip'))return'Se Twitch-klipp ↗';if(u.includes('tinyurl'))return'Layout-guide ↗';if(u.includes('docs.google'))return"Angormus's Guide ↗";if(u.includes('twitch'))return'Twitch ↗';if(u.includes('discord'))return'Discord ↗';return'Länk ↗'}
+const rwText=r=>ui.lang==='sv'?r.sv:r.en;
+function zoneHTML(z,big){
+  const s=splitName(z.name), p=P();
+  const pics=z.imgs.length?`<div class="pics">${z.imgs.map(src=>`<img src="${src}" loading="lazy" alt="Karta: ${esc(z.name)}">`).join('')}<div class="hint">Klicka på bilden för att förstora</div></div>`:'';
+  const links=z.links.filter(u=>!z.text.includes(u)).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${linkLabel(u)}</a>`).join('');
+  const rws=RW.filter(r=>r.z===z.id);
+  const rwBox=rws.length?`<div class="zrew"><b>Missa inte här:</b>${rws.map(r=>`<label><input type="checkbox" data-rw="${r.id}" ${p.rw[r.id]?'checked':''}> <span>${esc(rwText(r))}</span></label>`).join('')}</div>`:'';
+  const note=p.notes[z.id]||'';
+  return `<article class="zone ${p.done[z.id]?'done':''} ${big?'big':''}" data-id="${z.id}">
+   <div class="zh"><div class="num">${s.n}</div><h3>${esc(s.t)}</h3>
+   <label class="check"><input type="checkbox" data-done="${z.id}" ${p.done[z.id]?'checked':''}> Klar</label></div>
+   <div class="zb ${pics?'':'noimg'}"><div><div class="steps">${steps(txt(z))}</div>${rwBox}${links?`<div class="links">${links}</div>`:''}
+   <details class="notes" ${note?'open':''}><summary>${note?'<b>Mina anteckningar</b>':'+ Lägg till egen anteckning'}</summary><textarea data-note="${z.id}" placeholder="T.ex. gick vänster – funkade bra">${esc(note)}</textarea></details></div>${pics}</div></article>`;
+}
+function rewardsPanel(act){
+  const ids=new Set(Z.filter(z=>z.act===act).map(z=>z.id));const list=RW.filter(r=>ids.has(r.z));if(!list.length)return'';
+  const p=P();const got=list.filter(r=>p.rw[r.id]).length;
+  return `<details class="panel rewards" ${got<list.length?'open':''}><summary style="cursor:pointer"><h3 style="display:inline">Belöningar & quests i Akt ${act}</h3> <span style="color:var(--muted);font-size:14px">${got}/${list.length} fixade</span></summary>
+  <ul style="margin-top:10px">${list.map(r=>`<li class="${p.rw[r.id]?'got':''}"><label><input type="checkbox" data-rw="${r.id}" ${p.rw[r.id]?'checked':''}><span>${esc(rwText(r))} <em>· ${esc(splitName(Z[r.z].name).t)}</em></span></label></li>`).join('')}</ul></details>`;
+}
+const legend=()=>`<div class="legend"><span><b class="kw k-boss">Boss</b></span><span><b class="kw k-exit">Exit</b></span><span><b class="kw k-wp">Waypoint</b></span><span><b class="kw k-cp">Checkpoint</b></span><span><b class="kw k-quest">Quest</b></span><span><b class="kw k-loot">Belöning</b></span></div>`;
+function tipsHTML(){
+  const L=ui.lang==='sv'?SV:D; const groups=[];
+  for(const l of L.general){if(/^\d+\.\s/.test(l))groups.push({h:l,p:[]});else if(groups.length)groups[groups.length-1].p.push(l)}
+  return `<div class="intro"><h2>${esc(L.intro[0])}</h2><p>${esc(L.intro[1])}</p><p>${esc(L.intro[2])}</p>
+   <div class="links" style="padding:8px 0 0">${D.introLinks.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${linkLabel(u)}</a>`).join('')}</div></div>
+   <div class="acthead"><h2>${ui.lang==='sv'?'Allmänna tips':'General Tips'}</h2></div>
+   <div class="tips">${groups.map(x=>`<div class="tip"><h3>${esc(x.h)}</h3>${x.p.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`).join('')}</div>
+   <div class="panel" style="margin-top:16px"><h3 style="margin:0 0 6px;color:var(--gold2)">Kortkommandon i appen</h3>
+   <p class="shortcuts" style="margin:4px 0">I Steg-för-steg och Mini: <kbd>→</kbd> nästa zon, <kbd>←</kbd> förra zonen, <kbd>Esc</kbd> stänger bild.</p>
+   </div>
+   <p style="margin-top:18px"><button class="btn primary" data-go="1">Börja med Akt 1 →</button></p>`;
+}
+const actZones=a=>Z.filter(z=>z.act==a);
+function render(){
+  document.body.classList.toggle('bigtext',!!ui.big);document.body.classList.toggle('mini',!!ui.mini);
+  $('langBtn').textContent=ui.lang==='sv'?'Svenska ✓':'Svenska';$('langBtn').classList.toggle('on',ui.lang==='sv');
+  $('bigBtn').classList.toggle('on',!!ui.big);$('mMini').classList.toggle('on',!!ui.mini);
+  $('mList').classList.toggle('on',ui.mode==='list'&&!ui.mini);$('mStep').classList.toggle('on',ui.mode==='step'&&!ui.mini);
+  $('prof').innerHTML=Object.entries(store.profiles).map(([k,v])=>`<option value="${k}" ${k===store.cur?'selected':''}>${esc(v.name)}</option>`).join('');
+  const p=P();const q=$('q').value.trim().toLowerCase();
+  $('tabs').innerHTML=[['tips','Tips'],['1','Akt 1'],['2','Akt 2'],['3','Akt 3'],['4','Akt 4']].map(([k,l])=>{const zs=k==='tips'?[]:actZones(+k);const c=zs.filter(z=>p.done[z.id]).length;return `<button class="${ui.tab===k?'on':''}" data-go="${k}">${l}${zs.length?`<small>${c}/${zs.length}</small>`:''}</button>`}).join('');
+  const tot=Z.filter(z=>p.done[z.id]).length;$('progtxt').textContent=`${tot}/${Z.length} zoner`;$('progbar').style.width=(100*tot/Z.length)+'%';
+  const m=$('main');
+  if(q){const hits=Z.filter(z=>(z.name+' '+z.text+' '+SV.zones[z.id]).toLowerCase().includes(q));
+    m.innerHTML=`<div class="acthead"><h2>Sök: "${esc(q)}"</h2><span>${hits.length} träffar</span></div>`+legend()+hits.map(z=>`<div class="acthead" style="margin:0 0 6px"><span>Akt ${z.act}</span></div>`+zoneHTML(z)).join('');$('stepnav').hidden=true;return}
+  const stepMode=ui.mini||ui.mode==='step';
+  if(ui.tab==='tips'&&!ui.mini){m.innerHTML=tipsHTML();$('stepnav').hidden=true;return}
+  if(ui.tab==='tips')ui.tab='1';
+  const zs=actZones(+ui.tab);
+  if(!stepMode){
+    m.innerHTML=`<div class="acthead"><h2>Akt ${ui.tab}</h2><span>${zs.length} zoner · gå uppifrån och ner</span></div>`+legend()+rewardsPanel(+ui.tab)+zs.map(z=>zoneHTML(z)).join('');$('stepnav').hidden=true;
+  }else{
+    ui.step=Math.max(0,Math.min(ui.step,zs.length-1));const z=zs[ui.step];
+    m.innerHTML=(ui.mini?'':`<div class="acthead"><h2>Akt ${ui.tab}</h2><span>Zon ${ui.step+1} av ${zs.length}</span></div>`+legend())+zoneHTML(z,!ui.mini);
+    $('stepnav').hidden=false;$('where').textContent=`Akt ${ui.tab} · ${ui.step+1}/${zs.length}`;
+    $('prev').disabled=ui.step===0&&ui.tab==='1';
+    $('next').textContent=(ui.step===zs.length-1)?(ui.tab==='4'?'Klar ✓':'Klar → Akt '+(+ui.tab+1)):'Klar → Nästa';
+  }
+}
+function go(k){ui.tab=k;ui.step=0;$('q').value='';if(k==='tips'){ui.mini=false;applyMini()}save();render();scrollTo({top:0})}
+function nextStep(markDone){const zs=actZones(+ui.tab);if(markDone)P().done[zs[ui.step].id]=true;
+  if(ui.step<zs.length-1)ui.step++;else if(+ui.tab<4){ui.tab=String(+ui.tab+1);ui.step=0}save();render();scrollTo({top:0})}
+function prevStep(){if(ui.step>0)ui.step--;else if(+ui.tab>1){ui.tab=String(+ui.tab-1);ui.step=actZones(+ui.tab).length-1}save();render();scrollTo({top:0})}
+
+document.addEventListener('change',e=>{const t=e.target,p=P();
+  if(t.dataset.done!==undefined){if(t.checked)p.done[t.dataset.done]=true;else delete p.done[t.dataset.done];save();render()}
+  else if(t.dataset.rw!==undefined){if(t.checked)p.rw[t.dataset.rw]=true;else delete p.rw[t.dataset.rw];save();render()}
+  else if(t.id==='prof'){store.cur=t.value;save();render()}});
+let nt;document.addEventListener('input',e=>{const t=e.target;if(t.dataset.note!==undefined){const v=t.value;if(v.trim())P().notes[t.dataset.note]=v;else delete P().notes[t.dataset.note];clearTimeout(nt);nt=setTimeout(save,300)}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  if(e.target.matches('.pics img')){$('lb').querySelector('img').src=e.target.src;$('lb').classList.add('on')}else if(e.target.closest('#lb'))$('lb').classList.remove('on')});
+$('mList').onclick=()=>{ui.mode='list';ui.mini=false;applyMini();save();render()};
+$('mStep').onclick=()=>{ui.mode='step';ui.mini=false;applyMini();if(ui.tab==='tips')ui.tab='1';save();render()};
+$('mMini').onclick=()=>{ui.mini=!ui.mini;if(ui.mini&&ui.tab==='tips')ui.tab='1';save();applyMini(true);render();scrollTo({top:0})};
+$('langBtn').onclick=()=>{ui.lang=ui.lang==='sv'?'en':'sv';save();render()};
+$('bigBtn').onclick=()=>{ui.big=!ui.big;save();render()};
+$('addProf').onclick=()=>{const id='p'+Date.now();const n=Object.keys(store.profiles).length+1;store.profiles[id]={name:'Karaktär '+n,done:{},rw:{},notes:{}};store.cur=id;save();render();
+  const nm=document.createElement('input');nm.className='search';nm.value=store.profiles[id].name;nm.setAttribute('aria-label','Namn på karaktär');$('addProf').after(nm);nm.focus();nm.select();
+  const fin=()=>{if(nm.value.trim())store.profiles[id].name=nm.value.trim();nm.remove();save();render()};nm.onkeydown=ev=>{if(ev.key==='Enter')fin()};nm.onblur=fin};
+$('resetBtn').onclick=()=>$('confirm').classList.add('on');
+$('resetNo').onclick=()=>$('confirm').classList.remove('on');
+$('resetYes').onclick=()=>{const p=P();p.done={};p.rw={};p.notes={};ui.tab='1';ui.step=0;$('confirm').classList.remove('on');save();render()};
+$('next').onclick=()=>nextStep(true);$('prev').onclick=prevStep;
+$('q').oninput=render;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on');
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if((ui.mini||ui.mode==='step')&&ui.tab!=='tips'&&!typing){if(e.key==='ArrowRight')nextStep(false);if(e.key==='ArrowLeft')prevStep()}});
+render();
+
+
+/* ---- auto-spårning via Client.txt ---- */
+const DEFAULT_LOG='C:\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt';
+const norm=s=>s.toLowerCase().replace(/\bo\.t\.?\s*/g,'of the ').replace(/\bmast\./g,'mastodon').replace(/confinem\./g,'confinement').replace(/cemetary/g,'cemetery').replace(/grellwood/g,'grelwood').replace(/vastiry/g,'vastiri').replace(/^\d+\.\s*/,'').replace(/^the\s+/,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const ZN=Z.map(z=>({id:z.id,n:norm(z.name)}));
+function matchZone(game){
+  const g=norm(game); if(!g||/encampment|hideout|kingsmarch|town/.test(g))return null;
+  if(/manor/.test(g)&&!/rampart/.test(g)){ // Ogham Manor: tre våningar i guiden
+    const floors=Z.filter(z=>/Manor Floor/.test(z.name));const cur=trk.zone;
+    const i=floors.findIndex(z=>z.id===cur);
+    if(i>=0&&i<floors.length-1&&trk.lastGame!==game)return floors[i+1].id;
+    if(i>=0)return cur; return (floors.find(z=>!P().done[z.id])||floors[0]).id;}
+  let best=null;
+  for(const z of ZN){ if(!z.n||/fight/.test(z.n))continue;
+    if(g===z.n||g.startsWith(z.n)||z.n.startsWith(g)||g.includes(z.n)){ if(!best||z.n.length>best.n.length)best=z; } }
+  return best?best.id:null;
+}
+const trk={zone:null,lastGame:null,area:null,lvl:null,proc:null};
+ui.logPath=ui.logPath||DEFAULT_LOG;
+function lvlBadge(){
+  if(trk.area==null){$('trkLvl').innerHTML='';return}
+  let h=`Zonnivå <b>${trk.area}</b>`;
+  if(trk.lvl!=null){const range=3+Math.floor(trk.lvl/16);const d=trk.lvl-trk.area;
+    const cls=d< -range?'bad':(d>range?'warn':'ok');const tip=d< -range?'för låg – XP-straff':(d>range?'överlevlad – skippa mobs':'bra nivå');
+    h+=` · Du: <span class="lvl ${cls}">lvl ${trk.lvl} – ${tip}</span>`}
+  $('trkLvl').innerHTML=h;
+}
+let toastT;function toast(html){$('toastTxt').innerHTML=html;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),12000)}
+$('toastX').onclick=()=>$('toast').classList.remove('on');
+function onEnter(game){
+  const id=matchZone(game);trk.lastGame=game;
+  $('trkTxt').innerHTML=`Du är i: <b>${esc(game)}</b>${id==null?' <span style="color:var(--muted)">(stad/okänd zon – sidan står kvar)</span>':''}`;
+  if(id==null||id===trk.zone)return;
+  const prev=trk.zone;
+  if(prev!=null&&id>prev&&!trk.warm){ // gick framåt: bocka av förra zonen + påminn om missade belöningar
+    P().done[prev]=true;
+    const miss=RW.filter(r=>r.z===prev&&!P().rw[r.id]);
+    if(miss.length)toast(`<b>Glömde du?</b> ${esc(splitName(Z[prev].name).t)}: ${miss.map(r=>esc(rwText(r))).join(', ')}`);
+  }
+  trk.zone=id;const z=Z[id];ui.tab=String(z.act);
+  const zs=actZones(z.act);ui.step=zs.findIndex(x=>x.id===id);$('q').value='';
+  save();render();
+  if(!ui.mini&&ui.mode==='list'){const el=document.querySelector(`.zone[data-id="${id}"]`);if(el)el.scrollIntoView({block:'start'});scrollBy(0,-170)}else scrollTo({top:0});
+}
+let buf='';
+function onData(chunk){buf+=chunk;const lines=buf.split(/\r?\n/);buf=lines.pop();
+  for(const l of lines){
+    let m=l.match(/\[SCENE\] Set Source \[(.+?)\]/);if(m&&m[1]!=='(null)'){onEnter(m[1]);continue}
+    m=l.match(/Generating level (\d+) area "/);if(m){trk.area=+m[1];lvlBadge();continue}
+    m=l.match(/\] : (.+?) \((.+?)\) is now level (\d+)/);if(m&&(!ui.charName||m[1]===ui.charName)){if(!ui.charName){ui.charName=m[1];save()}trk.lvl=+m[3];lvlBadge()}
+  }}
+/* Webbläsarversion: läser Client.txt via File System Access (Chrome/Edge) */
+const STEAM_DIR='C:\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile 2\\logs';
+const idb=(mode,fn)=>new Promise((res,rej)=>{const o=indexedDB.open('poe2guide',1);o.onupgradeneeded=()=>o.result.createObjectStore('h');o.onerror=()=>rej(o.error);o.onsuccess=()=>{try{const tx=o.result.transaction('h',mode);const r=fn(tx.objectStore('h'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)}catch(e){rej(e)}}});
+const saveHandle=h=>idb('readwrite',st=>st.put(h,'log')).catch(()=>{});
+const loadHandle=()=>idb('readonly',st=>st.get('log')).catch(()=>null);
+let poll=null,offset=0;
+async function startTracking(h){
+  try{
+    let f=await h.getFile();
+    offset=Math.max(0,f.size-300000);
+    trk.warm=true;
+    onData(await f.slice(offset,f.size).text());offset=f.size;
+    setTimeout(()=>{trk.warm=false},500);
+    clearInterval(poll);
+    poll=setInterval(async()=>{try{f=await h.getFile();if(f.size<offset)offset=0;if(f.size>offset){const t=await f.slice(offset,f.size).text();offset=f.size;onData(t)}}catch(e){clearInterval(poll);$('trk').classList.remove('live');$('trkTxt').textContent='Spårningen stoppade – klicka Välj Client.txt igen.';showCfg()}},1000);
+    $('trk').classList.add('live');$('trkCfg').style.display='none';
+    if(!trk.lastGame)$('trkTxt').innerHTML='Spårar PoE 2 – gå in i en zon så hoppar guiden dit.';
+  }catch(e){$('trkTxt').textContent='Kunde inte läsa filen: '+e.message;showCfg()}
+}
+async function pick(){
+  try{
+    const [h]=await showOpenFilePicker({id:'poe2log',types:[{description:'Client.txt',accept:{'text/plain':['.txt']}}]});
+    saveHandle(h);startTracking(h);
+  }catch(e){if(e.name!=='AbortError'){$('trkTxt').innerHTML='Webbläsaren nekade filen ('+esc(e.message)+'). Om spelet ligger under <i>Program Files</i> kan Chrome/Edge blockera mappen – se hjälpen nedan.';}}
+}
+function showCfg(){const cfg=$('trkCfg');cfg.style.display='flex';
+  cfg.innerHTML=`<button class="btn primary" id="pickBtn">Välj Client.txt</button><button class="btn" id="resumeBtn" hidden>Fortsätt spåra</button><details style="flex-basis:100%;font-size:13px;color:var(--muted)"><summary style="cursor:pointer">Var ligger Client.txt?</summary><p style="margin:6px 0">Steam: <code>${esc(STEAM_DIR)}</code> – klistra in sökvägen i adressfältet i fönstret som öppnas och välj <b>Client.txt</b>.</p><p style="margin:6px 0">Fungerar i Chrome och Edge på datorn. Firefox, Safari och mobil kan inte läsa filen.</p></details>`;
+  $('pickBtn').onclick=pick;
+  loadHandle().then(h=>{if(!h)return;const b=$('resumeBtn');if(!b)return;b.hidden=false;b.onclick=async()=>{try{const p=await h.requestPermission({mode:'read'});if(p==='granted')startTracking(h)}catch(e){pick()}}});
+}
+function initTracking(){
+  if(!window.showOpenFilePicker){$('trkTxt').textContent='Auto-spårning: öppna sidan i Chrome eller Edge på datorn för att guiden ska följa dig i spelet.';return}
+  $('trkTxt').innerHTML='Auto-spårning: välj PoE 2:s <b>Client.txt</b> så hoppar guiden till rätt zon medan du spelar.';showCfg();
+}
+async function applyMini(){}
+initTracking();
+}
+</script>
+</body>
+</html>

@@ -114,7 +114,7 @@ kbd{background:#2b241c;border:1px solid var(--line);border-bottom-width:2px;bord
 .lvl.ok{background:rgba(111,174,106,.18);color:#9be096}.lvl.warn{background:rgba(242,196,90,.18);color:var(--k-loot)}.lvl.bad{background:rgba(255,122,92,.18);color:var(--k-boss)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:40;background:#2a1f12;border:1px solid var(--k-loot);color:var(--text);padding:10px 14px;border-radius:10px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.5);display:none;gap:10px;align-items:center}
 .toast.on{display:flex}.toast b{color:var(--k-loot)}
-body.mini .trk{margin:0 0 6px;padding:6px 8px;font-size:13px}body.mini .trk .cfg{display:none}
+body.mini .trk{margin:0 0 6px;padding:6px 8px;font-size:13px}body.mini .trk.live .cfg{display:none}
 
 /* Plus 2: uppdrag, karta med markörer, förra-nu-nästa, stadslista */
 .zgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start}
@@ -172,10 +172,11 @@ body.mini .town{top:auto;bottom:80px;right:8px}
 @media(max-width:760px){.zgrid{grid-template-columns:1fr}.zright{border-left:0;border-top:1px solid var(--line)}.pnn{grid-template-columns:1fr 1fr}.pnn .now{grid-column:1/-1;order:-1}}
 
 /* Kartläge (helskärmskarta) */
-body.mapmode header,body.mapmode .foot,body.mapmode .stepnav,body.mapmode #trkCfg{display:none!important}
+body.mapmode header,body.mapmode .foot,body.mapmode .stepnav{display:none!important}
+body.mapmode .trk.live #trkCfg{display:none!important}
 body.mapmode main{padding:0}
 body.mapmode .wrap{max-width:none}
-body.mapmode .trk{position:fixed;left:10px;bottom:10px;z-index:20;margin:0;max-width:60vw;opacity:.85;font-size:13px}
+body.mapmode .trk{position:fixed;left:10px;bottom:10px;z-index:20;margin:0;max-width:70vw;font-size:13px}body.mapmode .trk.live{opacity:.85}
 .mm{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#050403}
 .mmbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(14,12,10,.95);border-bottom:1px solid var(--line)}
 .mmbar h2{margin:0;font-size:22px;color:var(--gold2);flex:1;text-align:center}

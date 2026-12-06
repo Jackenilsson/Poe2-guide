@@ -431,25 +431,22 @@ function mapModeHTML(z){
    <div class="mmfoot">${z.imgs.length>1?z.imgs.map((x,k)=>`<button class="btn ${k===i?'on':''}" data-map="${z.id}:${k}">Bild ${k+1}</button>`).join(''):''}</div></div>`;
 }
 var pip=null;
-const PIPCSS=`body{margin:0;padding:10px;background:#0e0c0a;color:#e6ddd0;font:${'${'}fs}px/1.45 system-ui,"Segoe UI",sans-serif}
-.pzh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.pzh b{flex:1;text-align:center;font-family:Georgia,serif;color:#e9c98f;font-size:1.1em}
-.pzh small{display:block;font:11px system-ui;color:#a89a88}
-.pbtn{background:#1a1612;border:1px solid #3a2f24;color:#e6ddd0;border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;min-height:34px}
-.pbtn:hover{border-color:#c8a165}.pfoot{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;font-size:13px;color:#a89a88}
-.pfoot label{display:flex;gap:6px;align-items:center;margin-left:auto;cursor:pointer}.pfoot input{width:18px;height:18px;accent-color:#6fae6a}
-.zrew{margin-top:8px}`;
-function pipHTML(){const z=curZone();if(!z)return'';const p=P();const pv=Z[z.id-1],nx=Z[z.id+1];
-  const rws=RW.filter(r=>r.z===z.id);
-  return `<div class="pzh"><button class="pbtn" data-pv ${pv?'':'disabled'}>←</button><b><small>Akt ${z.act}${nx?' · nästa: '+esc(nm(nx)):''}</small>${esc(nm(z))}</b><button class="pbtn" data-nx ${nx?'':'disabled'}>→</button></div>
-   ${misHTML(z)}
-   ${rws.length?`<div class="zrew"><b>Missa inte:</b>${rws.map(r=>`<label><input type="checkbox" data-rw="${r.id}" ${p.rw[r.id]?'checked':''}> <span>${esc(rwText(r))}</span></label>`).join('')}</div>`:''}
-   <div class="pfoot"><button class="pbtn" data-fs="-1">A−</button><button class="pbtn" data-fs="1">A+</button><label><input type="checkbox" data-done="${z.id}" ${p.done[z.id]?'checked':''}> Klar</label></div>`}
+const PIPCSS=`body{margin:0;padding:8px 10px;background:#0e0c0a;color:#e6ddd0;font:${'${'}fs}px/1.35 system-ui,"Segoe UI",sans-serif;overflow:hidden}
+.ptop{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.pz{flex:1;font-family:Georgia,serif;color:#e9c98f;font-weight:700;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pz i{font-style:normal;color:#a89a88;font-weight:400;font-family:system-ui;font-size:.8em}
+.pbtn{background:none;border:1px solid #3a2f24;color:#a89a88;border-radius:6px;padding:0 6px;font:12px system-ui;cursor:pointer;height:24px;opacity:.6}.pbtn:hover{opacity:1;border-color:#c8a165;color:#e6ddd0}
+.prow{display:flex;gap:10px;align-items:flex-start}.pdir{color:#e9c98f;flex:none}.pdir svg{width:2.2em;height:2.2em}
+.pgoal{font-family:Georgia,serif;font-weight:700;color:#e9c98f;font-size:1.15em;line-height:1.2}
+.pway{margin-top:4px}.ptake{margin-top:4px;color:#f4dca0}`;
+function pipHTML(){const z=curZone();if(!z)return'';const m=z.mis||{};const nx=Z[z.id+1];const [lab,svg]=DIRS[m.d]||DIRS.map;
+  return `<div class="pmin"><div class="ptop"><button class="pbtn" data-pv title="Förra">‹</button><span class="pz">${esc(nm(z))}${nx?` <i>→ ${esc(nm(nx))}</i>`:''}</span><button class="pbtn" data-fs="-1" title="Mindre text">A−</button><button class="pbtn" data-fs="1" title="Större text">A+</button><button class="pbtn" data-nx title="Klar → nästa">›</button></div>
+   <div class="prow"><span class="pdir" title="${esc(lab)}">${svg}</span><div><div class="pgoal">${fmt(m.m||'')}</div><div class="pway">${fmt(m.v||'')}</div>${m.t?`<div class="ptake">★ ${fmt(m.t)}</div>`:''}</div></div></div>`}
 function renderPip(){if(!pip)return;const st=pip.document.getElementById('pipcss');if(st)st.textContent=PIPCSS.replace('${fs}',ui.pipFs||17);pip.document.getElementById('pipRoot').innerHTML=pipHTML()}
 async function openPip(){
   if(pip){pip.close();return}
   if(!('documentPictureInPicture' in window)){toast('Textrutan kräver <b>Chrome eller Edge</b> på datorn (version 116 eller nyare).');return}
   try{
-    pip=await documentPictureInPicture.requestWindow({width:ui.pipW||400,height:ui.pipH||300});
+    pip=await documentPictureInPicture.requestWindow({width:ui.pipW||380,height:ui.pipH||170});
     const d=pip.document;
     [...document.querySelectorAll('style')].forEach(s=>d.head.appendChild(s.cloneNode(true)));
     const st=d.createElement('style');st.id='pipcss';d.head.appendChild(st);

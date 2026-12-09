@@ -217,7 +217,6 @@ body.mini .stepnav .btn{padding:10px 12px;font-size:14px}
   <button class="btn danger" id="resetBtn">Ny liga / nollställ</button>
   <span class="confirm" id="confirm">Nollställa all progress, belöningar och anteckningar för den här karaktären? <button class="btn danger" id="resetYes">Ja, nollställ</button><button class="btn" id="resetNo">Avbryt</button></span>
   <span style="margin-left:auto"></span>
-  <button class="btn primary" id="pipBtn" title="Liten ruta med uppdraget som ligger ovanpå spelet">Textruta</button>
   <button class="btn" id="mapBtn" title="Kartan i helskärm – för andra skärmen">Kartläge</button>
   <button class="btn" id="langBtn">Svenska</button>
   <button class="btn" id="bigBtn">Stor text</button>
@@ -353,7 +352,7 @@ function tipsHTML(){
    <div class="tips">${groups.map(x=>`<div class="tip"><h3>${esc(x.h)}</h3>${x.hl.length?`<p>${la(x.hl)}</p>`:''}${x.p.map(p=>`<p>${esc(p.t)}${la(p.lk)}</p>`).join('')}</div>`).join('')}</div>
    <div class="panel" style="margin-top:16px"><h3 style="margin:0 0 6px;color:var(--gold2)">Kortkommandon i appen</h3>
    <p class="shortcuts" style="margin:4px 0">I Steg-för-steg och Mini: <kbd>→</kbd> nästa zon, <kbd>←</kbd> förra zonen, <kbd>Esc</kbd> stänger bild.</p>
-   <p class="shortcuts" style="margin:4px 0"><b>Två skärmar:</b> klicka <b>Kartläge</b> på andra skärmen (kartan i helskärm) och <b>Textruta</b> för en liten flytande ruta med uppdraget som ligger ovanpå spelet. Kör PoE 2 i <i>Windowed Fullscreen</i>.</p></div>
+   <p class="shortcuts" style="margin:4px 0"><b>Kartläge</b> visar kartan i helskärm – bra på en andra skärm.</p></div>
    <p style="margin-top:18px"><button class="btn primary" data-go="1">Börja med Akt 1 →</button></p>`;
 }
 const actZones=a=>Z.filter(z=>z.act==a);
@@ -461,13 +460,13 @@ async function openPip(){
       else if(t.dataset.rw!==undefined){if(t.checked)p.rw[t.dataset.rw]=true;else delete p.rw[t.dataset.rw]}
       save();render()});
     pip.addEventListener('resize',()=>{ui.pipW=pip.innerWidth;ui.pipH=pip.innerHeight;save()});
-    pip.addEventListener('pagehide',()=>{pip=null;$('pipBtn').textContent='Textruta'});
-    $('pipBtn').textContent='Stäng textruta';
+    pip.addEventListener('pagehide',()=>{pip=null});
+    
     if(ui.mode!=='step'&&!ui.mapmode){}
     renderPip();
   }catch(e){toast('Kunde inte öppna textrutan: '+esc(e.message))}
 }
-$('pipBtn').onclick=openPip;
+
 $('mapBtn').onclick=()=>{ui.mapmode=true;if(ui.tab==='tips')ui.tab='1';save();render();scrollTo({top:0})};
 document.addEventListener('click',e=>{if(e.target.id==='mmExit'){ui.mapmode=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});save();render()}
   else if(e.target.id==='fsBtn'){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{})}});

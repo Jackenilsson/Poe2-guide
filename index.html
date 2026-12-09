@@ -550,7 +550,12 @@ async function startTracking(h){
     onData(await f.slice(offset,f.size).text());offset=f.size;
     setTimeout(()=>{trk.warm=false},500);
     clearInterval(poll);
-    poll=setInterval(async()=>{try{f=await h.getFile();if(f.size<offset)offset=0;if(f.size>offset){const t=await f.slice(offset,f.size).text();offset=f.size;onData(t)}}catch(e){clearInterval(poll);$('trk').classList.remove('live');$('trkTxt').textContent='Spårningen stoppade – klicka Välj Client.txt igen.';showCfg()}},1000);
+    let errs=0,busy=false;
+    poll=setInterval(async()=>{if(busy)return;busy=true;try{f=await h.getFile();if(f.size<offset)offset=0;if(f.size>offset){const t=await f.slice(offset,f.size).text();offset=f.size;onData(t)}
+      if(errs){errs=0;$('trk').classList.add('live');$('trkTxt').innerHTML=trk.lastGame?`Du är i: <b>${esc(trk.lastGame)}</b>`:'Spårar PoE 2 – gå in i en zon så hoppar guiden dit.'}}
+      catch(e){errs++;if(errs===3){$('trk').classList.remove('live');$('trkTxt').innerHTML='Kan inte läsa Client.txt just nu – försöker igen… (startar du om PoE? vänta några sekunder)'}
+        if(errs===30){$('trkTxt').innerHTML='Får fortfarande inte läsa filen. Klicka <b>Fortsätt spåra</b> eller <b>Välj Client.txt</b> igen.';showCfg()}}
+      finally{busy=false}},1000);
     $('trk').classList.add('live');$('trkCfg').style.display='none';
     if(!trk.lastGame)$('trkTxt').innerHTML='Spårar PoE 2 – gå in i en zon så hoppar guiden dit.';
   }catch(e){$('trkTxt').textContent='Kunde inte läsa filen: '+e.message;showCfg()}
